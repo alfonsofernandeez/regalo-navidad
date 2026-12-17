@@ -96,6 +96,12 @@ export const DESTINATIONS: Destination[] = [
   },
 ]
 
+export const FINAL_WHEN = {
+  title: '¿Cuándo?',
+  highlight: 'En mayo, a ser posible.',
+  text: 'Tu novio ha decidido consultar contigo la fecha antes de coger nada…',
+}
+
 export const FINAL_INFO = [
   { icon: '🗓️', title: '5 – 7 días', text: 'El viaje será de entre 5 y 7 días, dependiendo de las conexiones aéreas.' },
   { icon: '🌿', title: 'Isla de Flores', text: 'Visitaremos la isla de Flores, la más bonita del archipiélago a nivel naturaleza.' },

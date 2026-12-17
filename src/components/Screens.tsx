@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from 'react'
-import { DESTINATIONS, FINAL_INFO, GIFTS, type Destination } from '../data'
+import { DESTINATIONS, FINAL_INFO, FINAL_WHEN, GIFTS, type Destination } from '../data'
 import { FLAGS } from './Flags'
 import { Lights } from './Snow'
 import { SantaScene } from './SantaScene'
@@ -153,6 +153,17 @@ export function Final({ onRestart }: { onRestart: () => void }) {
           </li>
         ))}
       </ul>
+      <section className="when-card" style={{ animationDelay: `${0.15 + FINAL_INFO.length * 0.15}s` }}>
+        <div className="when-cal" aria-hidden>
+          <span className="when-cal-top">MAYO</span>
+          <span className="when-cal-q">?</span>
+        </div>
+        <div>
+          <h3>{FINAL_WHEN.title}</h3>
+          <p className="when-highlight">{FINAL_WHEN.highlight}</p>
+          <p>{FINAL_WHEN.text}</p>
+        </div>
+      </section>
       <p className="final-sign">¡Feliz Navidad! ❤️</p>
       <button className="restart" onClick={onRestart}>
         ↺ Volver a empezar
