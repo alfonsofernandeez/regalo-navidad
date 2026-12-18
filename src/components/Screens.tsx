@@ -56,6 +56,7 @@ export function GiftQuestion({ onCorrect }: { onCorrect: () => void }) {
   const [shake, setShake] = useState<string | null>(null)
   const [toast, setToast] = useState<string | null>(null)
   const [won, setWon] = useState<string | null>(null)
+  const [santa, setSanta] = useState<(typeof GIFTS)[number] | null>(null)
 
   const pick = (id: string) => {
     if (won) return
@@ -68,8 +69,8 @@ export function GiftQuestion({ onCorrect }: { onCorrect: () => void }) {
     }
     setTried((t) => (t.includes(id) ? t : [...t, id]))
     setShake(id)
-    setToast(g.nope ?? '¡Nop!')
     window.setTimeout(() => setShake(null), 500)
+    window.setTimeout(() => setSanta(g), 350)
   }
 
   return (
@@ -98,6 +99,14 @@ export function GiftQuestion({ onCorrect }: { onCorrect: () => void }) {
         </button>
         </div>
       ))}
+      {santa && (
+        <SantaScene
+          key={santa.id}
+          lines={[{ pose: 'talk', text: santa.nope ?? '¡Nop!' }]}
+          side={santa.side}
+          onFinish={() => setSanta(null)}
+        />
+      )}
     </QuizLayout>
   )
 }

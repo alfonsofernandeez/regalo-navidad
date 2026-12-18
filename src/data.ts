@@ -14,8 +14,9 @@ export interface GiftOption {
   emoji: string
   theme: string
   correct?: boolean
-  /** Mensaje corto si se falla */
+  /** Lo que dice Papá Noel si se falla */
   nope?: string
+  side: 'left' | 'right'
 }
 
 export const GIFTS: GiftOption[] = [
@@ -24,6 +25,7 @@ export const GIFTS: GiftOption[] = [
     label: 'Entradas festival de rap',
     emoji: '🎤',
     theme: 'card-rap',
+    side: 'left',
     nope: 'Frío, frío… nada de rimas este año 🎧',
   },
   {
@@ -31,15 +33,17 @@ export const GIFTS: GiftOption[] = [
     label: 'Set de Lego',
     emoji: '🧱',
     theme: 'card-lego',
+    side: 'right',
     nope: 'Pieza equivocada 🧩 ¡Prueba otra vez!',
   },
-  { id: 'viaje', label: 'Un viaje', emoji: '✈️', theme: 'card-trip', correct: true },
+  { id: 'viaje', label: 'Un viaje', emoji: '✈️', theme: 'card-trip', side: 'left', correct: true },
   {
     id: 'curro',
     label: 'Un trabajo estable',
     emoji: '💼',
     theme: 'card-job',
-    nope: 'Jajaja… eso ni Papá Noel lo consigue 😂',
+    side: 'right',
+    nope: 'Eso lo vas a conseguir tú sola, reina 💅',
   },
 ]
 
@@ -58,7 +62,12 @@ export const DESTINATIONS: Destination[] = [
     label: 'EE. UU.',
     theme: 'card-usa',
     side: 'left',
-    lines: [{ pose: 'talk', text: '¡Claro que sí, reina! Galería de tiro en el Capitolio 🔫🏛️' }],
+    lines: [
+      {
+        pose: 'talk',
+        text: '¿¡Estás loca!? ¿¡Sabes que ahora revisan los móviles en el aeropuerto, no!? Ni de coña nos dejan pasar… 📱🛂',
+      },
+    ],
   },
   {
     id: 'china',
